@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", Georgia, serif;
+  --font-sans: "Jost", system-ui, -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+  --color-stone-base: #dbd5cf;
+  --color-bone-base: #efebe6;
+  --color-cream-hi: #f6f2ed;
+  --color-espresso: #32201a;
+  --color-espresso-deep: #231711;
+  --color-ink: #232a2c;
+  --color-taupe: #7a6c62;
+  --color-bronze: #9e6e46;
+  --color-bronze-light: #c89564;
+}
+
+@layer base {
+  html,
+  body {
+    background-color: #dbd5cf;
+    color: #32201a;
+    font-family: var(--font-sans);
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    letter-spacing: -0.015em;
+  }
+}
+
+/* Subtle futuristic optical hairline coordinate grid */
+.optical-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(50, 32, 26, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(50, 32, 26, 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+
+.optical-grid-subtle {
+  background-image:
+    linear-gradient(to right, rgba(50, 32, 26, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(50, 32, 26, 0.03) 1px, transparent 1px);
+  background-size: 96px 96px;
+}
+
+/* Studio image blending on warm stone / bone surfaces */
+.logo-blend {
+  mix-blend-mode: multiply;
+}
+
+/* Precision scrollbars for inner scrollable views */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #dbd5cf;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(50, 32, 26, 0.25);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(50, 32, 26, 0.45);
+}
+
+/* Custom optical range slider */
+.optical-range {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.optical-range::-webkit-slider-runnable-track {
+  height: 2px;
+  background: rgba(50, 32, 26, 0.2);
+}
+
+.optical-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  margin-top: -6px;
+  background: #32201a;
+  border: 2px solid #efebe6;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.optical-range::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+}
+
+.optical-range::-moz-range-track {
+  height: 2px;
+  background: rgba(50, 32, 26, 0.2);
+}
+
+.optical-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 0;
+  background: #32201a;
+  border: 2px solid #efebe6;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
